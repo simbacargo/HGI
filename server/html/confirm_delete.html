@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card border-danger shadow">
+            <div class="card-body py-5">
+                <h3 class="text-danger">Are you sure?</h3>
+                <p class="lead">You are about to delete the profile for <strong>{{ member.name }}</strong>.</p>
+                <p class="text-muted">This action cannot be undone.</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-lg px-5">Yes, Delete</button>
+                    <a href="{% url 'member_list' %}" class="btn btn-outline-secondary btn-lg px-5">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
